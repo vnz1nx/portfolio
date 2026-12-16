@@ -174,7 +174,7 @@ const Portfolio = () => {
         {extra.length > 0 && (
           <div className="mt-12 border-t border-[var(--line)] pt-8">
             <p className="mb-4 font-mono text-xs text-[var(--ink-muted)]">
-              Outro projeto web publicado
+              Mais projetos públicos no GitHub
             </p>
             {extra.map((project) => (
               <div

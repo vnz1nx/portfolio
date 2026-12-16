@@ -1,6 +1,9 @@
 import projectUserSystem from "@/assets/RegistroDeUsuario.png";
+import projectNullDot from "@/assets/preview-pet-nulldot.png";
+import projectVianaBarber from "@/assets/preview-viana-barber.png";
+import projectTaskHub from "@/assets/preview-task-hub.png";
+import projectEscudo from "@/assets/preview-escudo-adblock.png";
 import projectVans from "@/assets/vans-opt.jpg";
-import projectBarberApp from "@/assets/barberapp.jpeg";
 
 export interface PracticeTab {
   id: string;
@@ -56,7 +59,7 @@ export interface CertificationItem {
 export const PROFILE = {
   fullName: "Marcos Vinicius Gonçalves Piedade",
   shortName: "Marcos Vinicius",
-  role: "Desenvolvedor Júnior — DBA, Migração de Dados, SQL & Java",
+  role: "Desenvolvedor Full-Stack Júnior — TypeScript, React, Java & SQL",
   location: "Goiânia, GO",
   availability: "Remoto (Brasil) ou Presencial/Híbrido em Goiânia",
   email: "marcosvgp14@gmail.com",
@@ -64,7 +67,7 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/marcos-vinicius-306151275",
   github: "https://github.com/vnz1nx",
   heroSummary:
-    "Estudante de Engenharia de Software (UniGoiás) e Técnico em Informática para Internet (IF Goiano). Experiência prática em migração de dados, otimização de consultas SQL em PostgreSQL e MySQL, suporte consultivo a sistemas ERP, ambientes Linux e desenvolvimento em Java, Python e React.",
+    "Graduando em Engenharia de Software (UniGoiás) e Técnico em Informática para Internet (IF Goiano). Experiência prática na Metaprime Sistemas com migração de dados, otimização SQL (PostgreSQL/MySQL), ambientes Linux e desenvolvimento full-stack em TypeScript, React, Next.js, Java e Electron.",
 } as const;
 
 export const PRACTICE_TABS: PracticeTab[] = [
@@ -167,67 +170,115 @@ FOREIGN KEY (usuario_id)
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "pet-nulldot",
+    title: "Null-Dot — Agente Desktop Autônomo Multi-Modelo",
+    context: "Electron · Full-Stack & Automação Local",
+    period: "2026",
+    description:
+      "Assistente desktop com roteador multi-modelo (IA offline via Ollama/Bonsai e nuvem via Gemini/OpenAI/Anthropic), automação web com Playwright, ponte local com o TaskHub e camada explícita de aprovação humana para comandos destrutivos.",
+    highlights: [
+      "Fallback automático para modelos locais quando a rede fica indisponível.",
+      "Camada de segurança que intercepta comandos destrutivos (rm -rf, sudo, git push/reset) exigindo aprovação explícita.",
+    ],
+    stack: ["TypeScript", "React 19", "Electron", "Node.js", "Python", "Playwright"],
+    image: projectNullDot,
+    imageAlt: "Painel do agente desktop Null-Dot com fila de aprovação humana e roteador multi-modelo",
+    githubUrl: "https://github.com/vnz1nx/pet-nulldot",
+    featured: true,
+  },
+  {
+    id: "viana-barber",
+    title: "Viana Barber — Landing Page & Conversão",
+    context: "Produto Web Real · Next.js",
+    period: "2026",
+    description:
+      "Landing page comercial responsiva para barbearia, centralizando serviços, planos mensais recorrentes, identidade da marca e agendamento em um clique via WhatsApp com dados configuráveis em um único módulo TypeScript.",
+    highlights: [
+      "Arquitetura limpa em Next.js 14 App Router + Tailwind CSS pronta para produção na Vercel.",
+      "Publicada online com carregamento rápido e foco mobile-first.",
+    ],
+    stack: ["Next.js 14", "React", "TypeScript", "Tailwind CSS"],
+    image: projectVianaBarber,
+    imageAlt: "Landing page da Viana Barber com serviços e agendamento via WhatsApp",
+    githubUrl: "https://github.com/vnz1nx/viana-barber",
+    liveUrl: "https://viana-barber.vercel.app/",
+  },
+  {
     id: "pagina-usuario-java-sql",
     title: "Sistema Web de Gestão de Usuários e Atividades",
-    context: "Java Web & Banco Relacional",
+    context: "Back-end Java & Banco Relacional",
     period: "2025",
     description:
-      "Aplicação web completa construída em Java com Servlets/JSP, JDBC e banco H2. Implementa autenticação, operações CRUD, busca filtrada e histórico de atividades vinculado por chave estrangeira com exclusão em cascata.",
+      "Aplicação web MVC em Java (Servlets/JSP) integrada ao banco relacional H2 via JDBC, com autenticação, operações CRUD, busca filtrada e histórico de atividades vinculado por chave estrangeira com exclusão em cascata.",
     highlights: [
       "Persistência direta via JDBC com integridade referencial (ON DELETE CASCADE).",
-      "Separação de responsabilidades seguindo arquitetura MVC em Java.",
+      "Separação de responsabilidades em camadas MVC sem frameworks pesados.",
     ],
     stack: ["Java", "Servlets / JSP", "JDBC", "SQL (H2)", "MVC"],
     image: projectUserSystem,
     imageAlt: "Tela do Sistema Web de Gestão de Usuários e Atividades em Java e SQL",
     githubUrl: "https://github.com/vnz1nx/pagina-usuario-java-sql",
-    featured: true,
   },
   {
-    id: "ecommerce-vans-nextjs",
-    title: "E-commerce Responsivo (Projeto em Grupo)",
-    context: "Front-end Colaborativo · Web",
+    id: "task-hub-desktop",
+    title: "TaskHub Desktop & Mobile — Ecossistema Offline-First",
+    context: "Desktop + Android · Produtividade",
+    period: "2026",
+    description:
+      "Organizador pessoal offline-first de tarefas, projetos, calendário e Modo Caverna em Electron + Capacitor, otimizado para baixo consumo de RAM com sincronização Google (OAuth 2.0) e sincronização direta com Android.",
+    highlights: [
+      "Otimização explícita de memória no Electron (GPU desativada + limite de heap V8).",
+    ],
+    stack: ["Electron", "React 19", "TypeScript", "Capacitor", "OAuth 2.0"],
+    image: projectTaskHub,
+    imageAlt: "Interface do TaskHub Desktop com projetos e tarefas offline-first",
+    githubUrl: "https://github.com/vnz1nx/task-hub-desktop",
+  },
+  {
+    id: "escudo-adblock-chrome",
+    title: "Escudo AdBlock — Extensão Chrome Manifest V3",
+    context: "Extensão de Navegador · Zero Dependências",
+    period: "2026",
+    description:
+      "Bloqueador de anúncios, pop-ups, clickbait e rastreadores feito em Manifest V3 nativo (declarativeNetRequest) dividido em 4 rulesets independentes e whitelist por domínio.",
+    highlights: [
+      "Zero dependências externas e alternância granular por camada de proteção.",
+    ],
+    stack: ["Chrome MV3", "JavaScript", "declarativeNetRequest", "CSS"],
+    image: projectEscudo,
+    imageAlt: "Popup da extensão Escudo AdBlock com camadas de proteção ativas",
+    githubUrl: "https://github.com/vnz1nx/escudo-adblock-chrome",
+  },
+  {
+    id: "ecommerce-vans",
+    title: "E-commerce Vans — Vitrine Responsiva",
+    context: "Front-end Colaborativo · Next.js",
     period: "2025",
     description:
-      "Loja virtual responsiva desenvolvida em equipe com foco em componentização, catálogo navegável e adaptação de layout entre desktop e mobile.",
+      "Vitrine de loja virtual responsiva desenvolvida em equipe com foco em componentização, catálogo em múltiplas escalas e deploy contínuo na Vercel.",
     highlights: [
-      "Interface componentizada em Next.js e React com ajustes finos de responsividade.",
-      "Deploy público funcional acompanhado do código-fonte no GitHub.",
+      "Interface componentizada em Next.js 15 e React 19 com deploy público ativo.",
     ],
-    stack: ["Next.js", "React", "JavaScript", "CSS"],
+    stack: ["Next.js 15", "React 19", "JavaScript", "CSS"],
     image: projectVans,
-    imageAlt: "Interface responsiva do e-commerce de tênis desenvolvido em Next.js e React",
-    githubUrl: "https://github.com/vnz1nx/ecommerce-vans-nextjs",
+    imageAlt: "Interface responsiva do e-commerce de tênis Vans",
+    githubUrl: "https://github.com/vnz1nx/ecommerce-vans",
     liveUrl: "https://vans-projeto2-ano.vercel.app/",
   },
   {
-    id: "barber-shows-tcc",
-    title: "Barber Show's — Aplicativo Mobile para Barbearias",
-    context: "TCC · Técnico em Informática (IF Goiano)",
-    period: "Out – Nov 2024",
+    id: "maze-game",
+    title: "Stuart e o Castelo Perdido — Jogo de Labirinto 2D",
+    context: "Lógica & Testes · Next.js",
+    period: "2025",
     description:
-      "Aplicativo mobile desenvolvido como Trabalho de Conclusão de Curso para organizar agendamentos, serviços e cadastro de clientes de barbearias.",
+      "Jogo 2D em tabuleiro 50×50 com geração procedural sem conflitos, detecção de colisões e lógica pura isolada coberta por testes unitários (node:test).",
     highlights: [
-      "Fluxo mobile de agendamento integrado a back-end em Java e persistência SQL.",
-      "Projeto completo entregue na conclusão do curso Técnico no IF Goiano.",
+      "Separação entre motor de regras testável e interface React/Next.js.",
     ],
-    stack: ["React Native", "Java", "SQL"],
-    image: projectBarberApp,
-    imageAlt: "Telas do aplicativo mobile Barber Show's desenvolvido como TCC",
-  },
-  {
-    id: "stuart-labirinto",
-    title: "Stuart e o Castelo Perdido",
-    context: "Projeto Web Interativo · Next.js",
-    period: "2024",
-    description:
-      "Jogo de labirinto no navegador construído com Next.js, explorando lógica de movimentação em matriz, detecção de colisão e renderização fluida.",
-    highlights: [
-      "Controle de estado e lógica de navegação totalmente executados no browser.",
-    ],
-    stack: ["Next.js", "React", "JavaScript"],
+    stack: ["Next.js 15", "React 19", "JavaScript", "node:test"],
     image: "",
-    imageAlt: "Tela do jogo web Stuart e o Castelo Perdido feito em Next.js",
+    imageAlt: "Tela inicial do jogo Stuart e o Castelo Perdido",
+    githubUrl: "https://github.com/vnz1nx/maze-game",
     liveUrl: "https://labirinto-rho.vercel.app/",
   },
 ];

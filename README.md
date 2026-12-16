@@ -1,5 +1,9 @@
 # Portfólio Profissional — Marcos Vinicius
 
+**Demo online:** [painel-profissional-2-0.vercel.app](https://painel-profissional-2-0.vercel.app)
+
+![Preview de portfolio](./docs/preview.png)
+
 Site pessoal de apresentação profissional focado em **DBA, Migração de Dados, SQL, Java e Engenharia de Software**.
 
 ## O que é
@@ -53,6 +57,12 @@ npm run lint
 - **Front-end:** React 18, TypeScript, Vite (SWC)
 - **Estilização & UI:** Tailwind CSS, shadcn/ui (Radix UI), Lucide Icons
 - **Qualidade:** ESLint, TypeScript
+
+## Decisões Técnicas & Aprendizados
+
+- **Conteúdo desacoplado da apresentação (`src/data/profile.ts`):** projetos, experiências, formação e abas do laboratório prático são tipados com TypeScript para evitar divergência de links e facilitar atualizações rápidas.
+- **Laboratório prático com artefatos reais (`PracticeLab`):** em vez de barras de progresso subjetivas ("Java 80%"), o portfólio mostra rotinas reais de SQL/migração, homologação ERP e arquitetura MVC.
+- **Performance e acessibilidade:** build estático com Vite + SWC, link *skip-to-content*, hierarquia semântica e validação de build via GitHub Actions.
 
 ---
 
