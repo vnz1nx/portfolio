@@ -1,73 +1,63 @@
-# Welcome to your Lovable project
+# Portfólio Profissional — Marcos Vinicius
 
-## Project info
+Site pessoal de apresentação profissional focado em **DBA, Migração de Dados, SQL, Java e Engenharia de Software**.
 
-**URL**: https://lovable.dev/projects/5a9eb0e3-f0b4-4bbd-a8d0-45fa60492f74
+## O que é
 
-## How can I edit this code?
+Aplicação web SPA (Single Page Application) desenvolvida em **React + TypeScript + Tailwind CSS + shadcn/ui**, estruturada para apresentar trajetória profissional, laboratório prático de habilidades técnicas, projetos selecionados, formação acadêmica e canais diretos de contato.
 
-There are several ways of editing your application.
+## Qual necessidade atende
 
-**Use Lovable**
+Currículos em PDF limitam a visualização de entregas práticas, código e contexto técnico. Este portfólio foi criado para reunir em um único endereço responsivo, rápido e acessível a visão completa do meu trabalho com **PostgreSQL/MySQL, migração de dados, suporte a ERP e desenvolvimento full-stack**, facilitando a avaliação técnica por recrutadores e equipes de engenharia.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/5a9eb0e3-f0b4-4bbd-a8d0-45fa60492f74) and start prompting.
+## O que oferece
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Apresentação e navegação inteligente (`Hero`, `Nav`, `useNavScroll`):** destaque da seção ativa durante o scroll, link de acessibilidade (*pular para conteúdo principal*) e resumo direto de atuação e disponibilidade.
+- **Laboratório de Prática (`PracticeLab`):** abas interativas demonstrando rotinas reais de **Migração & SQL**, **Suporte ERP & QA** e desenvolvimento, acompanhadas de artefatos técnicos (como scripts SQL de validação de integridade referencial).
+- **Vitrine de Projetos (`Portfolio`):** cards detalhados com contexto, período, destaques técnicos, stack e links para código/demo.
+- **Experiência e Formação (`Experience`, `Education`):** histórico profissional estruturado, graduação em Engenharia de Software, formação técnica e certificações.
+- **Contato direto (`Contact`, `Footer`):** links rápidos para e-mail, LinkedIn e GitHub.
+- **Dados centralizados (`src/data/profile.ts`):** todo o conteúdo textual e de projetos fica isolado em um único módulo tipado para manutenção rápida.
 
-**Use your preferred IDE**
+## Como usar
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Requisitos
+- **Node.js 18+** e **npm**
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Instalação e execução local
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/vnz1nx/portfolio.git
+cd portfolio
 
-Follow these steps:
+# 2. Instalar dependências
+npm install
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# 3. Iniciar servidor de desenvolvimento (Vite)
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Build de produção e lint
+```bash
+# Gerar build otimizado em dist/
+npm run build
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+# Visualizar build localmente
+npm run preview
 
-**Use GitHub Codespaces**
+# Executar linter
+npm run lint
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Stack principal
+- **Front-end:** React 18, TypeScript, Vite (SWC)
+- **Estilização & UI:** Tailwind CSS, shadcn/ui (Radix UI), Lucide Icons
+- **Qualidade:** ESLint, TypeScript
 
-## What technologies are used for this project?
+---
 
-This project is built with:
+## Propriedade Intelectual e Direitos Autorais
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+**Copyright © 2026 Marcos Vinicius Goncalves Piedade (vnz1nxz). Todos os direitos reservados.**
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/5a9eb0e3-f0b4-4bbd-a8d0-45fa60492f74) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Todo o código-fonte, arquitetura, design, interface e ativos originais deste projeto são de propriedade intelectual exclusiva de **Marcos Vinicius Goncalves Piedade (vnz1nxz)**. É proibida a cópia, redistribuição, modificação ou uso comercial/não comercial por terceiros sem autorização prévia e por escrito do titular. Consulte o arquivo [LICENSE](./LICENSE) para os termos completos.
