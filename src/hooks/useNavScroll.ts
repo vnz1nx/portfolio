@@ -1,31 +1,44 @@
 import { useEffect, useState } from "react";
 
-const SECTIONS = ["especialidade", "projetos", "trajetoria", "formacao", "contato"];
+export const SECTIONS = [
+  { id: "topo", label: "Capa" },
+  { id: "sobre", label: "Sobre mim" },
+  { id: "zoetik", label: "Zoetik" },
+  { id: "projetos", label: "Projetos" },
+  { id: "trajetoria", label: "Trajetória" },
+];
 
 export function useNavScroll() {
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState("topo");
 
   useEffect(() => {
-    const onScroll = () => {
-      const scrollPos = window.scrollY + 140;
-      let current = "";
-      for (const id of SECTIONS) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.offsetTop;
-        const height = el.offsetHeight;
-        if (scrollPos >= top && scrollPos < top + height) {
-          current = id;
-          break;
+    const sections = [...SECTIONS, { id: "contato" }].map(({ id }) => document.getElementById(id));
+    const update = () => {
+      let current = "topo";
+      let top = -Infinity;
+      for (const section of sections) {
+        if (!section) continue;
+        const y = Math.round(section.getBoundingClientRect().top);
+        // Sobre e Zoetik ficam lado a lado em telas largas.
+        if (y <= 110 && (y > top || location.hash === "#" + section.id)) {
+          current = section.id;
+          top = y;
         }
       }
-      setActiveSection(current);
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      setActiveSection(atEnd ? "contato" : current);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("hashchange", update);
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("hashchange", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
-  return { activeSection };
+  return activeSection;
 }

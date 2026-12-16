@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
@@ -17,9 +18,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
-        sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+        display: ['"Playfair Display"', "Georgia", "serif"],
+        serif: ['"Newsreader"', "Georgia", "serif"],
+        sans: ['"Oswald"', "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -58,5 +60,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindAnimate],
 } satisfies Config;

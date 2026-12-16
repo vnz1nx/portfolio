@@ -22,3 +22,26 @@ npm-debug.log*
 pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Configuração privada, credenciais e bancos locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.sqlite
+*.sqlite*
+*.db
+.aws/
+.gcloud/
+.azure/
+credentials*.json
+service-account*.json
+client_secret*.json
+.agents/
+.codex/
+.gemini/
+contexto.md
+AGENTS.md

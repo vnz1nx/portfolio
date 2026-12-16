@@ -1,245 +1,47 @@
-import { useState } from "react";
-import { ExternalLink, Github } from "lucide-react";
-import { PROJECTS, type ProjectItem } from "@/data/profile";
+import { ArrowUpRight, Github, Plus } from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { PROFILE } from "@/data/profile";
+import { PROJECTS, type Project } from "@/data/projects";
+import ProjectDetails from "./ProjectDetails";
 
-const ProjectPreview = ({ project }: { project: ProjectItem }) => {
-  const slides = project.gallery && project.gallery.length > 0
-    ? project.gallery
-    : [{ src: project.image, alt: project.imageAlt, label: "Preview" }];
-  const [active, setActive] = useState(0);
-  const current = slides[active] ?? slides[0];
-
+function ProjectEntry({ project }: { project: Project }) {
   return (
-    <div className="space-y-2.5">
-      <div className="overflow-hidden rounded-lg border border-[var(--line-strong)] bg-[var(--surface)]">
-        <div className="aspect-[16/10] overflow-hidden">
-          <img
-            src={current.src}
-            alt={current.alt}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover object-top transition-opacity duration-200"
-          />
+    <Dialog.Root>
+      <article className="project">
+        <div className="project-preview">
+          <img loading="lazy" src={project.gallery[0].src} alt={project.gallery[0].caption} width="1280" height="800" />
         </div>
+        <div className="project-intro">
+          <p className="meta">{project.category} · {project.year}</p>
+          <h3>
+            <Dialog.Trigger className="project-open">
+              {project.title}<span className="sr-only">, ver detalhes e galeria</span>
+              <span className="round-icon" aria-hidden><Plus size={22} /></span>
+            </Dialog.Trigger>
+          </h3>
+          <p>{project.summary}</p>
+        </div>
+      </article>
+      <Dialog.Portal>
+        <Dialog.Overlay className="backdrop" />
+        <ProjectDetails project={project} />
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+export default function Portfolio() {
+  return (
+    <section id="projetos" className="wrap section">
+      <div className="project-heading">
+        <h2>Meus projetos</h2>
+        <a className="text-link" href={PROFILE.github} target="_blank" rel="noreferrer">
+          <Github size={19} aria-hidden /> Ver GitHub <ArrowUpRight size={16} aria-hidden />
+        </a>
       </div>
-      {slides.length > 1 && (
-        <div className="grid grid-cols-3 gap-2" role="tablist" aria-label={`Galeria de telas de ${project.title}`}>
-          {slides.map((slide, idx) => {
-            const isSelected = idx === active;
-            return (
-              <button
-                key={slide.label}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActive(idx)}
-                className={`group overflow-hidden rounded-md border text-left transition-all ${
-                  isSelected
-                    ? "border-[var(--brand-accent)] ring-1 ring-[var(--brand-accent)]"
-                    : "border-[var(--line)] opacity-75 hover:opacity-100"
-                }`}
-              >
-                <div className="aspect-[16/10] overflow-hidden bg-[var(--surface)]">
-                  <img
-                    src={slide.src}
-                    alt={slide.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <span className="block truncate bg-[var(--surface)] px-2 py-1 font-mono text-[10px] text-[var(--ink-muted)]">
-                  {slide.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-};
-
-const ProjectLinks = ({ project }: { project: ProjectItem }) => {
-  if (!project.githubUrl && !project.liveUrl) {
-    return (
-      <span className="inline-block font-mono text-xs text-[var(--ink-muted)]">
-        Projeto acadêmico concluído · IF Goiano
-      </span>
-    );
-  }
-
-  return (
-    <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
-      {project.githubUrl && (
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[36px] items-center gap-1.5 text-[var(--ink)] underline decoration-[var(--line-strong)] underline-offset-4 transition-colors hover:text-[var(--brand-accent)] hover:decoration-[var(--brand-accent)]"
-        >
-          <Github className="h-4 w-4" aria-hidden="true" />
-          <span>Código no GitHub</span>
-        </a>
-      )}
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[36px] items-center gap-1.5 text-[var(--brand-accent)] underline decoration-[var(--brand-accent)] underline-offset-4 transition-colors hover:text-[var(--brand-accent-hover)]"
-        >
-          <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          <span>Abrir projeto online</span>
-        </a>
-      )}
-    </div>
-  );
-};
-
-const Portfolio = () => {
-  const featured = PROJECTS[0];
-  const secondary = PROJECTS.slice(1, 3);
-  const extra = PROJECTS.slice(3);
-
-  return (
-    <section
-      id="projetos"
-      className="border-b border-[var(--line)] bg-[var(--bg)]"
-    >
-      <div
-        className="mx-auto max-w-[1200px] py-16 md:py-24"
-        style={{ paddingInline: "var(--gutter)" }}
-      >
-        <div className="max-w-[60ch]">
-          <h2
-            className="font-display font-bold text-[var(--ink)]"
-            style={{ fontSize: "clamp(1.85rem, 3.8vw, 2.85rem)", lineHeight: 1.08 }}
-          >
-            Projetos selecionados
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">
-            Sistemas construídos manualmente com foco em persistência relacional, arquitetura
-            organizada e interfaces responsivas — todos com links verificados.
-          </p>
-        </div>
-
-        {/* Projeto principal em destaque assimétrico */}
-        {featured && (
-          <article className="mt-12 grid grid-cols-1 gap-8 border-t border-[var(--line-strong)] pt-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="lg:col-span-7">
-              <ProjectPreview project={featured} />
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="flex items-center justify-between gap-2 font-mono text-xs text-[var(--ink-muted)]">
-                <span>{featured.context}</span>
-                <span className="tabular">{featured.period}</span>
-              </div>
-
-              <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-[var(--ink)] md:text-[1.75rem]">
-                {featured.title}
-              </h3>
-
-              <p className="mt-4 text-sm leading-[1.68] text-[var(--ink-muted)] md:text-base">
-                {featured.description}
-              </p>
-
-              <ul className="mt-5 space-y-2 text-sm text-[var(--ink)]">
-                {featured.highlights.map((item) => (
-                  <li key={item} className="flex gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-accent)]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <ul className="mt-6 flex flex-wrap gap-1.5">
-                {featured.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--ink)]"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 border-t border-[var(--line)] pt-5">
-                <ProjectLinks project={featured} />
-              </div>
-            </div>
-          </article>
-        )}
-
-        {/* Dois projetos reais complementares */}
-        <div className="mt-14 grid grid-cols-1 gap-10 border-t border-[var(--line)] pt-12 md:grid-cols-2">
-          {secondary.map((project) => (
-            <article key={project.id} className="flex flex-col">
-              <ProjectPreview project={project} />
-
-              <div className="mt-5 flex flex-1 flex-col">
-                <div className="flex items-center justify-between gap-2 font-mono text-xs text-[var(--ink-muted)]">
-                  <span>{project.context}</span>
-                  <span className="tabular">{project.period}</span>
-                </div>
-
-                <h3 className="mt-2 font-display text-xl font-bold text-[var(--ink)]">
-                  {project.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-[1.65] text-[var(--ink-muted)]">
-                  {project.description}
-                </p>
-
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 font-mono text-xs text-[var(--ink)]"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto pt-5">
-                  <ProjectLinks project={project} />
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Linha adicional enxuta para projeto extra funcional no ar */}
-        {extra.length > 0 && (
-          <div className="mt-12 border-t border-[var(--line)] pt-8">
-            <p className="mb-4 font-mono text-xs text-[var(--ink-muted)]">
-              Mais projetos públicos no GitHub
-            </p>
-            {extra.map((project) => (
-              <div
-                key={project.id}
-                className="flex flex-col justify-between gap-4 border-b border-[var(--line)] pb-6 md:flex-row md:items-center"
-              >
-                <div>
-                  <h3 className="font-display text-lg font-semibold text-[var(--ink)]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 max-w-[60ch] text-sm text-[var(--ink-muted)]">
-                    {project.description}
-                  </p>
-                </div>
-                <div className="shrink-0">
-                  <ProjectLinks project={project} />
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+      <div className="projects">
+        {PROJECTS.map(project => <ProjectEntry key={project.repo} project={project} />)}
       </div>
     </section>
   );
-};
-
-export default Portfolio;
+}

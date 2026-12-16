@@ -1,77 +1,56 @@
-# Portfólio Profissional — Marcos Vinicius
+# O Piedade · Portfólio de Marcos Piedade
 
-**Demo online:** [painel-profissional-2-0.vercel.app](https://painel-profissional-2-0.vercel.app)
+[Site](https://painel-profissional-2-0.vercel.app/) · [Zoetik](https://www.zoetik.com.br/) · [Instagram](https://www.instagram.com/opiedade_/) · [LinkedIn](https://www.linkedin.com/in/marcos-vinicius-306151275)
 
-![Preview de portfolio](./docs/preview.png)
+![Capa de O Piedade com a gravura de Marcos de frente e de camisa branca](./docs/preview.png)
 
-| Laboratório Prático SQL & ERP | Vitrine de Projetos com Galeria |
+| Minha história | Projetos |
 | :---: | :---: |
-| ![Laboratório Prático](./docs/preview-2.png) | ![Projetos Selecionados](./docs/preview-3.png) |
+| ![Fotos e publicação sobre avivamento](./docs/preview-2.png) | ![Projetos em destaque com galeria de telas](./docs/preview-3.png) |
 
-Site pessoal de apresentação profissional focado em **Desenvolvimento Full-Stack Júnior — TypeScript, React, Java & SQL (PostgreSQL/MySQL)**.
+Uma foto de uma apresentação na igreja me fez pensar em 1905. Dela veio a ideia de montar meu portfólio como um jornal ilustrado.
 
-## O que é
+Este é o meu espaço para contar um pouco da vida em Goiânia, da fé e da criação de sites na Zoetik. Reuni também sete projetos de software, com o problema que motivou cada um, o funcionamento e as decisões de implementação.
 
-Aplicação web SPA (Single Page Application) desenvolvida em **React + TypeScript + Tailwind CSS + shadcn/ui**, estruturada para apresentar trajetória profissional, laboratório prático de habilidades técnicas, projetos selecionados, formação acadêmica e canais diretos de contato.
+## O que dá para explorar
 
-## Qual necessidade atende
+- O álbum pessoal reúne quatro retratos. As publicações da seção Sobre mim e da Zoetik abrem diretamente no Instagram.
+- As galerias dos projetos têm 22 telas com legendas e ampliação. Use as setas para trocar de imagem e Escape para sair da ampliação ou fechar a ficha.
+- A trajetória reúne experiência, formação e exemplos de migração SQL, suporte a ERP e desenvolvimento em Java.
 
-Currículos em PDF limitam a visualização de entregas práticas, código e contexto técnico. Este portfólio foi criado para reunir em um único endereço responsivo, rápido e acessível a visão completa do meu trabalho com **PostgreSQL/MySQL, migração de dados, suporte a ERP e desenvolvimento full-stack**, facilitando a avaliação técnica por recrutadores e equipes de engenharia.
+## Desenvolvimento
 
-## O que oferece
+O projeto usa React, TypeScript, Vite, Tailwind e Radix Dialog. Com Node.js 20 ou superior e npm, execute os comandos na raiz do projeto.
 
-- **Apresentação e navegação inteligente (`Hero`, `Nav`, `useNavScroll`):** destaque da seção ativa durante o scroll, link de acessibilidade (*pular para conteúdo principal*) e resumo direto de atuação e disponibilidade.
-- **Laboratório de Prática (`PracticeLab`):** abas interativas demonstrando rotinas reais de **Migração & SQL**, **Suporte ERP & QA** e desenvolvimento, acompanhadas de artefatos técnicos (como scripts SQL de validação de integridade referencial).
-- **Vitrine de Projetos (`Portfolio`):** cards detalhados com contexto, período, destaques técnicos, stack e links para código/demo.
-- **Experiência e Formação (`Experience`, `Education`):** histórico profissional estruturado, graduação em Engenharia de Software, formação técnica e certificações.
-- **Contato direto (`Contact`, `Footer`):** links rápidos para e-mail, LinkedIn e GitHub.
-- **Dados centralizados (`src/data/profile.ts`):** todo o conteúdo textual e de projetos fica isolado em um único módulo tipado para manutenção rápida.
-
-## Como usar
-
-### Requisitos
-- **Node.js 18+** e **npm**
-
-### Instalação e execução local
-```bash
-# 1. Clonar o repositório
-git clone https://github.com/vnz1nx/portfolio.git
-cd portfolio
-
-# 2. Instalar dependências
-npm install
-
-# 3. Iniciar servidor de desenvolvimento (Vite)
+```sh
+npm ci
 npm run dev
 ```
 
-### Build de produção e lint
-```bash
-# Gerar build otimizado em dist/
-npm run build
+### Verificações e prévia de produção
 
-# Visualizar build localmente
-npm run preview
-
-# Executar linter
+```sh
 npm run lint
+npx tsc -p tsconfig.app.json --noEmit
+npm run build
+npm run preview
 ```
 
-### Stack principal
-- **Front-end:** React 18, TypeScript, Vite (SWC)
-- **Estilização & UI:** Tailwind CSS, shadcn/ui (Radix UI), Lucide Icons
-- **Qualidade:** ESLint, TypeScript
+O build estático fica em `dist/`. A integração contínua executa o build no GitHub Actions.
 
-## Decisões Técnicas & Aprendizados
+## Onde atualizar
 
-- **Conteúdo desacoplado da apresentação (`src/data/profile.ts`):** projetos, experiências, formação e abas do laboratório prático são tipados com TypeScript para evitar divergência de links e facilitar atualizações rápidas.
-- **Laboratório prático com artefatos reais (`PracticeLab`):** em vez de barras de progresso subjetivas ("Java 80%"), o portfólio mostra rotinas reais de SQL/migração, homologação ERP e arquitetura MVC.
-- **Performance e acessibilidade:** build estático com Vite + SWC, link *skip-to-content*, hierarquia semântica e validação de build via GitHub Actions.
+| Conteúdo | Arquivo ou pasta |
+| --- | --- |
+| Contato, trajetória e exemplos técnicos | `src/data/profile.ts` |
+| Projetos, repositórios e legendas | `src/data/projects.ts` |
+| Capa, álbum, história e Zoetik | `src/components/Masthead.tsx`, `Hero.tsx`, `About.tsx` e `Zoetik.tsx` |
+| Fotos e telas em WebP | `public/album/` e `public/projetos/` |
+| Fontes locais e respectivas licenças | `public/fonts/` |
+| Tipografia, cores e responsividade | `src/index.css` |
 
----
+## Autoria
 
-## Propriedade Intelectual e Direitos Autorais
+Usei IA para trocar a camiseta por uma camisa branca e transformar meu retrato de frente na gravura da capa. A ilustração da máquina de escrever também foi gerada com IA. [Veja as referências e os prompts](./docs/gravuras.md).
 
-**Copyright © 2026 Marcos Vinicius Goncalves Piedade (vnz1nxz). Todos os direitos reservados.**
-
-Todo o código-fonte, arquitetura, design, interface e ativos originais deste projeto são de propriedade intelectual exclusiva de **Marcos Vinicius Goncalves Piedade (vnz1nxz)**. É proibida a cópia, redistribuição, modificação ou uso comercial/não comercial por terceiros sem autorização prévia e por escrito do titular. Consulte o arquivo [LICENSE](./LICENSE) para os termos completos.
+Copyright © 2026 Marcos Vinicius Gonçalves Piedade (vnz1nxz). O código segue a [licença MIT](./LICENSE). Fotografias, ilustrações, marcas e materiais exibidos nas capturas pertencem aos respectivos titulares. Consulte os [termos de uso](./TERMS_OF_USE.md) e o [canal de segurança](./SECURITY.md).
