@@ -1,5 +1,64 @@
+import { useState } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/profile";
+
+const ProjectPreview = ({ project }: { project: ProjectItem }) => {
+  const slides = project.gallery && project.gallery.length > 0
+    ? project.gallery
+    : [{ src: project.image, alt: project.imageAlt, label: "Preview" }];
+  const [active, setActive] = useState(0);
+  const current = slides[active] ?? slides[0];
+
+  return (
+    <div className="space-y-2.5">
+      <div className="overflow-hidden rounded-lg border border-[var(--line-strong)] bg-[var(--surface)]">
+        <div className="aspect-[16/10] overflow-hidden">
+          <img
+            src={current.src}
+            alt={current.alt}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top transition-opacity duration-200"
+          />
+        </div>
+      </div>
+      {slides.length > 1 && (
+        <div className="grid grid-cols-3 gap-2" role="tablist" aria-label={`Galeria de telas de ${project.title}`}>
+          {slides.map((slide, idx) => {
+            const isSelected = idx === active;
+            return (
+              <button
+                key={slide.label}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActive(idx)}
+                className={`group overflow-hidden rounded-md border text-left transition-all ${
+                  isSelected
+                    ? "border-[var(--brand-accent)] ring-1 ring-[var(--brand-accent)]"
+                    : "border-[var(--line)] opacity-75 hover:opacity-100"
+                }`}
+              >
+                <div className="aspect-[16/10] overflow-hidden bg-[var(--surface)]">
+                  <img
+                    src={slide.src}
+                    alt={slide.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <span className="block truncate bg-[var(--surface)] px-2 py-1 font-mono text-[10px] text-[var(--ink-muted)]">
+                  {slide.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
 
 const ProjectLinks = ({ project }: { project: ProjectItem }) => {
   if (!project.githubUrl && !project.liveUrl) {
@@ -68,16 +127,8 @@ const Portfolio = () => {
         {/* Projeto principal em destaque assimétrico */}
         {featured && (
           <article className="mt-12 grid grid-cols-1 gap-8 border-t border-[var(--line-strong)] pt-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="overflow-hidden rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] lg:col-span-7">
-              <div className="aspect-[16/10] overflow-hidden">
-                <img
-                  src={featured.image}
-                  alt={featured.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
+            <div className="lg:col-span-7">
+              <ProjectPreview project={featured} />
             </div>
 
             <div className="lg:col-span-5">
@@ -125,17 +176,7 @@ const Portfolio = () => {
         <div className="mt-14 grid grid-cols-1 gap-10 border-t border-[var(--line)] pt-12 md:grid-cols-2">
           {secondary.map((project) => (
             <article key={project.id} className="flex flex-col">
-              <div className="overflow-hidden rounded-lg border border-[var(--line-strong)] bg-[var(--surface)]">
-                <div className="aspect-[16/10] overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </div>
+              <ProjectPreview project={project} />
 
               <div className="mt-5 flex flex-1 flex-col">
                 <div className="flex items-center justify-between gap-2 font-mono text-xs text-[var(--ink-muted)]">

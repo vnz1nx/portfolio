@@ -4,7 +4,11 @@
 
 ![Preview de portfolio](./docs/preview.png)
 
-Site pessoal de apresentação profissional focado em **DBA, Migração de Dados, SQL, Java e Engenharia de Software**.
+| Laboratório Prático SQL & ERP | Vitrine de Projetos com Galeria |
+| :---: | :---: |
+| ![Laboratório Prático](./docs/preview-2.png) | ![Projetos Selecionados](./docs/preview-3.png) |
+
+Site pessoal de apresentação profissional focado em **Desenvolvimento Full-Stack Júnior — TypeScript, React, Java & SQL (PostgreSQL/MySQL)**.
 
 ## O que é
 

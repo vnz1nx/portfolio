@@ -1,6 +1,12 @@
 import projectUserSystem from "@/assets/RegistroDeUsuario.png";
+import projectUserSystem2 from "@/assets/preview-java-sql-2.png";
+import projectUserSystem3 from "@/assets/preview-java-sql-3.png";
 import projectNullDot from "@/assets/preview-pet-nulldot.png";
+import projectNullDot2 from "@/assets/preview-pet-nulldot-2.png";
+import projectNullDot3 from "@/assets/preview-pet-nulldot-3.png";
 import projectVianaBarber from "@/assets/preview-viana-barber.png";
+import projectVianaBarber2 from "@/assets/preview-viana-barber-2.png";
+import projectVianaBarber3 from "@/assets/preview-viana-barber-3.png";
 import projectTaskHub from "@/assets/preview-task-hub.png";
 import projectEscudo from "@/assets/preview-escudo-adblock.png";
 import projectVans from "@/assets/vans-opt.jpg";
@@ -26,6 +32,7 @@ export interface ProjectItem {
   stack: string[];
   image: string;
   imageAlt: string;
+  gallery?: Array<{ src: string; alt: string; label: string }>;
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
@@ -183,6 +190,11 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["TypeScript", "React 19", "Electron", "Node.js", "Python", "Playwright"],
     image: projectNullDot,
     imageAlt: "Painel do agente desktop Null-Dot com fila de aprovação humana e roteador multi-modelo",
+    gallery: [
+      { src: projectNullDot, alt: "Painel Chat e fila de aprovação humana do Null-Dot", label: "Chat & Segurança" },
+      { src: projectNullDot2, alt: "Roteador multi-modelo offline e nuvem do Null-Dot", label: "Modelos & União" },
+      { src: projectNullDot3, alt: "Mascote interativo Mini-vnz1nxz com rotina viva", label: "Mascote & Overlay" },
+    ],
     githubUrl: "https://github.com/vnz1nx/pet-nulldot",
     featured: true,
   },
@@ -200,6 +212,11 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Next.js 14", "React", "TypeScript", "Tailwind CSS"],
     image: projectVianaBarber,
     imageAlt: "Landing page da Viana Barber com serviços e agendamento via WhatsApp",
+    gallery: [
+      { src: projectVianaBarber, alt: "Hero principal da Viana Barber", label: "Hero" },
+      { src: projectVianaBarber2, alt: "Catálogo de serviços e preços da Viana Barber", label: "Serviços" },
+      { src: projectVianaBarber3, alt: "Planos mensais recorrentes e contato", label: "Planos" },
+    ],
     githubUrl: "https://github.com/vnz1nx/viana-barber",
     liveUrl: "https://viana-barber.vercel.app/",
   },
@@ -217,6 +234,11 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Java", "Servlets / JSP", "JDBC", "SQL (H2)", "MVC"],
     image: projectUserSystem,
     imageAlt: "Tela do Sistema Web de Gestão de Usuários e Atividades em Java e SQL",
+    gallery: [
+      { src: projectUserSystem, alt: "Tela de cadastro de usuário em Java Servlets/JSP", label: "Registro" },
+      { src: projectUserSystem2, alt: "Listagem CRUD e busca filtrada de usuários", label: "CRUD & Busca" },
+      { src: projectUserSystem3, alt: "Histórico de atividades e schema SQL com ON DELETE CASCADE", label: "Histórico & SQL" },
+    ],
     githubUrl: "https://github.com/vnz1nx/pagina-usuario-java-sql",
   },
   {
